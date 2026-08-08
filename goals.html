@@ -1,0 +1,177 @@
+<link rel="stylesheet" href="style.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Today's Goals</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://kit.fontawesome.com/4ad7d6d17d.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="sidebar">
+
+<h2><i class="fa-solid fa-book"></i> Planner</h2>
+
+<a href="index.html">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</a>
+
+<a class="active">
+<i class="fa-solid fa-bullseye"></i>
+Today's Goals
+</a>
+
+<div style="margin-top:auto;">
+
+<a href="studylog.html">
+Next Page →
+</a>
+
+</div>
+
+</div>
+
+<div class="main">
+
+<h1>🎯 Today's Goals</h1>
+
+<p class="subtitle">Plan your study before you begin.</p>
+
+<div class="card">
+
+<h2>Daily Targets</h2>
+
+<label>Target Study Hours</label>
+
+<input
+type="number"
+id="targetHours"
+placeholder="Enter today's target">
+
+<label>Target Questions</label>
+
+<input
+type="number"
+id="targetQuestions"
+placeholder="you should solve">
+
+</div>
+
+<div class="card">
+
+<h2>Select Subjects</h2>
+
+<div class="subject">
+
+<input type="checkbox" id="physics">
+
+<label for="physics">Physics</label>
+
+<input
+type="text"
+id="physicsTopic"
+placeholder="Topic you will study">
+
+</div>
+
+<div class="subject">
+
+<input type="checkbox" id="chemistry">
+
+<label for="chemistry">Chemistry</label>
+
+<input
+type="text"
+id="chemistryTopic"
+placeholder="Topic you will study">
+
+</div>
+
+<div class="subject">
+
+<input type="checkbox" id="maths">
+
+<label for="maths">Mathematics</label>
+
+<input
+type="text"
+id="mathsTopic"
+placeholder="Topic you will study">
+
+</div>
+
+<div class="subject">
+
+<input type="checkbox" id="cs">
+
+<label for="cs">Computer Science</label>
+
+<input
+type="text"
+id="csTopic"
+placeholder="Topic you will study">
+
+</div>
+
+<div class="subject">
+
+<input type="checkbox" id="english">
+
+<label for="english">English</label>
+
+<input
+type="text"
+id="englishTopic"
+placeholder="Topic you will study">
+
+</div>
+
+<div class="subject">
+
+<input type="checkbox" id="kannada">
+
+<label for="kannada">Kannada</label>
+
+<input
+type="text"
+id="kannadaTopic"
+placeholder="Topic you will study">
+
+</div>
+
+</div>
+
+<div class="buttons">
+
+<button onclick="saveGoals()">
+
+save your goals
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+<script src="script.js"></script>

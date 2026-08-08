@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Study Log - SonuPlanner</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>📚 SONUPLANNER</h2>
+
+        <ul>
+
+            <li>
+                <a href="index.html">
+                    🏠 Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="goals.html">
+                    🎯 Today's Goals
+                </a>
+            </li>
+
+            <li>
+                <a href="studylog.html" class="active">
+                    📝 Study Log
+                </a>
+            </li>
+
+            <li>
+                <a href="progress.html">
+                    📊 Daily Progress
+                </a>
+            </li>
+
+            <li>
+                <a href="summary.html">
+                    🔥 Daily Summary
+                </a>
+            </li>
+
+            <li>
+                <a href="monthly.html">
+                    📅 Monthly Report
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <header class="main-header">
+
+            <h1>📝 Study Log</h1>
+
+            <p>
+                Here's how your study day went.
+            </p>
+
+        </header>
+
+
+        <!-- SUBJECT CARDS -->
+        <div class="study-cards">
+
+
+            <!-- PHYSICS -->
+            <div class="study-card">
+
+                <div class="subject-title">
+                    ⚡ Physics
+                </div>
+
+                <div class="topic">
+                    Topic:
+                    <span id="physicsTopic">
+                        Not entered
+                    </span>
+                </div>
+
+                <div class="status" id="physicsStatus">
+                    ⏳ Not completed
+                </div>
+
+            </div>
+
+
+            <!-- CHEMISTRY -->
+            <div class="study-card">
+
+                <div class="subject-title">
+                    🧪 Chemistry
+                </div>
+
+                <div class="topic">
+                    Topic:
+                    <span id="chemistryTopic">
+                        Not entered
+                    </span>
+                </div>
+
+                <div class="status" id="chemistryStatus">
+                    ⏳ Not completed
+                </div>
+
+            </div>
+
+
+            <!-- MATHEMATICS -->
+            <div class="study-card">
+
+                <div class="subject-title">
+                    📐 Mathematics
+                </div>
+
+                <div class="topic">
+                    Topic:
+                    <span id="mathsTopic">
+                        Not entered
+                    </span>
+                </div>
+
+                <div class="status" id="mathsStatus">
+                    ⏳ Not completed
+                </div>
+
+            </div>
+
+
+            <!-- COMPUTER SCIENCE -->
+            <div class="study-card">
+
+                <div class="subject-title">
+                    💻 Computer Science
+                </div>
+
+                <div class="topic">
+                    Topic:
+                    <span id="computerTopic">
+                        Not entered
+                    </span>
+                </div>
+
+                <div class="status" id="computerStatus">
+                    ⏳ Not completed
+                </div>
+
+            </div>
+
+
+            <!-- ENGLISH -->
+            <div class="study-card">
+
+                <div class="subject-title">
+                    📖 English
+                </div>
+
+                <div class="topic">
+                    Topic:
+                    <span id="englishTopic">
+                        Not entered
+                    </span>
+                </div>
+
+                <div class="status" id="englishStatus">
+                    ⏳ Not completed
+                </div>
+
+            </div>
+
+
+            <!-- KANNADA -->
+            <div class="study-card">
+
+                <div class="subject-title">
+                    📚 Kannada
+                </div>
+
+                <div class="topic">
+                    Topic:
+                    <span id="kannadaTopic">
+                        Not entered
+                    </span>
+                </div>
+
+                <div class="status" id="kannadaStatus">
+                    ⏳ Not completed
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TARGET RESULT -->
+        <div class="target-card">
+
+            <h2>🎯 Today's Target</h2>
+
+            <div class="target-result">
+
+                <span id="targetResult">
+                    ⏳ Waiting for today's result
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTIONS -->
+        <div class="target-card">
+
+            <h2>❓ Questions</h2>
+
+            <div class="question-row">
+
+                <div>
+                    <p>Target Questions</p>
+                    <strong id="questionTarget">
+                        0
+                    </strong>
+                </div>
+
+                <div>
+                    <p>Questions Solved</p>
+                    <strong id="questionsSolved">
+                        0
+                    </strong>
+                </div>
+
+                <div>
+                    <p>Result</p>
+                    <strong id="questionResult">
+                        ⏳
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- NEXT PAGE -->
+        <div class="next-page">
+
+            <a href="progress.html"
+               class="btn btn-primary">
+
+                📊 Continue to Daily Progress →
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+
+<!-- STUDY LOG SCRIPT -->
+<script>
+
+function loadStudyLog() {
+
+    /*
+       We will connect this to the Goals page
+       after the layout is confirmed.
+    */
+
+    const savedData =
+        JSON.parse(
+            localStorage.getItem("studyPlannerData")
+        );
+
+    if (!savedData) {
+        return;
+    }
+
+
+    /* PHYSICS */
+
+    if (savedData.physics) {
+
+        document.getElementById(
+            "physicsTopic"
+        ).textContent =
+            savedData.physics.topic || "Not entered";
+
+        document.getElementById(
+            "physicsStatus"
+        ).textContent =
+            savedData.physics.completed
+            ? "✅ Completed"
+            : "⏳ Not completed";
+    }
+
+
+    /* CHEMISTRY */
+
+    if (savedData.chemistry) {
+
+        document.getElementById(
+            "chemistryTopic"
+        ).textContent =
+            savedData.chemistry.topic || "Not entered";
+
+        document.getElementById(
+            "chemistryStatus"
+        ).textContent =
+            savedData.chemistry.completed
+            ? "✅ Completed"
+            : "⏳ Not completed";
+    }
+
+
+    /* MATHS */
+
+    if (savedData.maths) {
+
+        document.getElementById(
+            "mathsTopic"
+        ).textContent =
+            savedData.maths.topic || "Not entered";
+
+        document.getElementById(
+            "mathsStatus"
+        ).textContent =
+            savedData.maths.completed
+            ? "✅ Completed"
+            : "⏳ Not completed";
+    }
+
+
+    /* COMPUTER */
+
+    if (savedData.computer) {
+
+        document.getElementById(
+            "computerTopic"
+        ).textContent =
+            savedData.computer.topic || "Not entered";
+
+        document.getElementById(
+            "computerStatus"
+        ).textContent =
+            savedData.computer.completed
+            ? "✅ Completed"
+            : "⏳ Not completed";
+    }
+
+
+    /* ENGLISH */
+
+    if (savedData.english) {
+
+        document.getElementById(
+            "englishTopic"
+        ).textContent =
+            savedData.english.topic || "Not entered";
+
+        document.getElementById(
+            "englishStatus"
+        ).textContent =
+            savedData.english.completed
+            ? "✅ Completed"
+            : "⏳ Not completed";
+    }
+
+
+    /* KANNADA */
+
+    if (savedData.kannada) {
+
+        document.getElementById(
+            "kannadaTopic"
+        ).textContent =
+            savedData.kannada.topic || "Not entered";
+
+        document.getElementById(
+            "kannadaStatus"
+        ).textContent =
+            savedData.kannada.completed
+            ? "✅ Completed"
+            : "⏳ Not completed";
+    }
+
+
+    /* TARGET */
+
+    if (savedData.targetReached !== undefined) {
+
+        document.getElementById(
+            "targetResult"
+        ).textContent =
+            savedData.targetReached
+            ? "🎉 Yes! You reached today's target!"
+            : "❌ No, today's target was not reached.";
+
+    }
+
+
+    /* QUESTIONS */
+
+    if (savedData.questionTarget !== undefined) {
+
+        document.getElementById(
+            "questionTarget"
+        ).textContent =
+            savedData.questionTarget;
+
+    }
+
+
+    if (savedData.questionsSolved !== undefined) {
+
+        document.getElementById(
+            "questionsSolved"
+        ).textContent =
+            savedData.questionsSolved;
+
+    }
+
+
+    if (
+        savedData.questionTarget !== undefined &&
+        savedData.questionsSolved !== undefined
+    ) {
+
+        const reached =
+            Number(savedData.questionsSolved) >=
+            Number(savedData.questionTarget);
+
+        document.getElementById(
+            "questionResult"
+        ).textContent =
+            reached
+            ? "✅ Reached"
+            : "❌ Not reached";
+
+    }
+
+}
+
+
+window.addEventListener(
+    "load",
+    loadStudyLog
+);
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Progress</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+
+        <h2>📚 Planner</h2>
+
+        <a href="index.html">
+            🏠 Dashboard
+        </a>
+
+        <a href="goals.html">
+            🎯 Today's Goals
+        </a>
+
+        <a href="studylog.html">
+            📝 Study Log
+        </a>
+
+        <a href="progress.html" class="active">
+            📊 Daily Progress
+        </a>
+
+        <a href="summary.html">
+            🔥 Daily Summary
+        </a>
+
+        <a href="monthly.html">
+            📅 Monthly Report
+        </a>
+
+    </div>
+
+
+    <div class="main">
+
+        <h1>📊 Daily Progress</h1>
+
+        <p class="subtitle">
+            Track your study session and see how much you achieved today.
+        </p>
+
+
+        <!-- STUDY SESSION -->
+
+        <div class="card">
+
+            <h2>⏰ Study Session</h2>
+
+            <div class="time-display">
+
+                <div class="time-box">
+
+                    <span>Login Time</span>
+
+                    <strong id="loginDisplay">
+                        Not started
+                    </strong>
+
+                </div>
+
+
+                <div class="time-box">
+
+                    <span>Logout Time</span>
+
+                    <strong id="logoutDisplay">
+                        Not finished
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-buttons">
+
+                <button
+                    id="startButton"
+                    onclick="startStudying()">
+
+                    🟢 Start Studying
+
+                </button>
+
+
+                <button
+                    id="finishButton"
+                    onclick="finishStudying()">
+
+                    🔴 Finish Studying
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL STUDY TIME -->
+
+        <div class="card study-time-card">
+
+            <h2>⏱️ Total Study Time</h2>
+
+            <div id="studyDuration">
+
+                0 hours 0 minutes
+
+            </div>
+
+        </div>
+
+
+        <!-- TARGET -->
+<div class="card">
+
+    <h2>📝 Questions Solved</h2>
+
+    <p class="subtitle">
+        Enter how many questions you solved today.
+    </p>
+
+    <input
+        type="number"
+        id="questionsSolved"
+        min="0"
+        placeholder="Enter questions solved"
+        oninput="checkQuestionTarget()">
+
+    <div id="questionTargetResult"></div>
+
+</div>
+
+
+        <!-- QUESTIONS -->
+
+        <div class="card">
+
+            <h2>📝 Questions Solved</h2>
+
+            <input
+                type="number"
+                id="questionsSolved"
+                min="0"
+                placeholder="Enter number of questions solved">
+
+        </div>
+
+
+        <!-- SAVE -->
+
+        <div class="buttons">
+
+            <button onclick="saveDailyProgress()">
+
+                💾 Save Progress
+
+            </button>
+
+        </div>
+
+
+        <div id="progressMessage"></div>
+
+
+        <!-- NEXT -->
+
+        <div class="next-page">
+
+            <a href="summary.html">
+                🔥 Daily Summary →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

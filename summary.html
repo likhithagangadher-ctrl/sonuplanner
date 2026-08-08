@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Summary</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>📚 Planner</h2>
+
+        <a href="index.html">
+            🏠 Dashboard
+        </a>
+
+        <a href="goals.html">
+            🎯 Today's Goals
+        </a>
+
+        <a href="studylog.html">
+            📝 Study Log
+        </a>
+
+        <a href="progress.html">
+            📊 Daily Progress
+        </a>
+
+        <a href="summary.html" class="active">
+            🔥 Daily Summary
+        </a>
+
+        <a href="monthly.html">
+            📅 Monthly Report
+        </a>
+
+    </div>
+
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+        <h1>🔥 Daily Summary</h1>
+
+        <p class="subtitle">
+            Here's how your study day went.
+        </p>
+
+
+        <!-- STUDY TIME -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    ⏱️
+                </div>
+
+                <h3>Study Time</h3>
+
+                <strong id="summaryStudyTime">
+                    0 hours 0 minutes
+                </strong>
+
+            </div>
+
+
+            <!-- QUESTIONS -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    📝
+                </div>
+
+                <h3>Questions Solved</h3>
+
+                <strong id="summaryQuestions">
+                    0
+                </strong>
+
+            </div>
+
+
+            <!-- TARGET -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    🎯
+                </div>
+
+                <h3>Question Target</h3>
+
+                <strong id="summaryTarget">
+                    Not checked
+                </strong>
+
+            </div>
+
+
+            <!-- SUBJECTS -->
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    📚
+                </div>
+
+                <h3>Subjects Completed</h3>
+
+                <strong id="summarySubjects">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- DIFFICULTY -->
+
+        <div class="card">
+
+            <h2>⭐ How difficult was today?</h2>
+
+            <div class="difficulty-options">
+
+                <button
+                    onclick="setDifficulty('Easy')"
+                    class="difficulty-btn">
+
+                    😊 Easy
+
+                </button>
+
+                <button
+                    onclick="setDifficulty('Medium')"
+                    class="difficulty-btn">
+
+                    😐 Medium
+
+                </button>
+
+                <button
+                    onclick="setDifficulty('Hard')"
+                    class="difficulty-btn">
+
+                    😵 Hard
+
+                </button>
+
+            </div>
+
+            <p id="difficultyResult"></p>
+
+        </div>
+
+
+        <!-- DIARY -->
+
+        <div class="card">
+
+            <h2>📖 Today's Diary</h2>
+
+            <p class="subtitle">
+                Write a few words about your day.
+            </p>
+
+            <textarea
+                id="dailyDiary"
+                placeholder="How did your study day go? What went well? What can you improve tomorrow?">
+            </textarea>
+
+        </div>
+
+
+        <!-- STREAK -->
+
+        <div class="card streak-card">
+
+            <h2>🔥 Your Study Streak</h2>
+
+            <div id="streakDisplay">
+                0 days
+            </div>
+
+            <p>
+                Keep showing up every day!
+            </p>
+
+        </div>
+
+
+        <!-- SAVE -->
+
+        <div class="buttons">
+
+            <button onclick="saveDailySummary()">
+
+                💾 Save Today's Summary
+
+            </button>
+
+        </div>
+
+
+        <div id="summaryMessage"></div>
+
+
+        <!-- NEXT -->
+
+        <div class="next-page">
+
+            <a href="monthly.html">
+                📅 Monthly Report →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

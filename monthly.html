@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monthly Report</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <h2>📚 Planner</h2>
+
+        <a href="index.html">
+            🏠 Dashboard
+        </a>
+
+        <a href="goals.html">
+            🎯 Today's Goals
+        </a>
+
+        <a href="studylog.html">
+            📝 Study Log
+        </a>
+
+        <a href="progress.html">
+            📊 Daily Progress
+        </a>
+
+        <a href="summary.html">
+            🔥 Daily Summary
+        </a>
+
+        <a href="monthly.html" class="active">
+            📅 Monthly Report
+        </a>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main">
+
+        <h1>📅 Monthly Report</h1>
+
+        <p class="subtitle" id="monthName">
+            Your progress this month.
+        </p>
+
+
+        <!-- MONTHLY OVERVIEW -->
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    📚
+                </div>
+
+                <h3>Days Studied</h3>
+
+                <strong id="monthlyDays">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    🔥
+                </div>
+
+                <h3>Current Streak</h3>
+
+                <strong id="monthlyStreak">
+                    0 days
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    ⏱️
+                </div>
+
+                <h3>Total Study Time</h3>
+
+                <strong id="monthlyHours">
+                    0 hours
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <div class="summary-icon">
+                    📝
+                </div>
+
+                <h3>Questions Solved</h3>
+
+                <strong id="monthlyQuestions">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- TARGET PERFORMANCE -->
+
+        <div class="card">
+
+            <h2>🎯 Target Performance</h2>
+
+            <div class="monthly-performance">
+
+                <div>
+
+                    <span>Targets Reached</span>
+
+                    <strong id="targetsReached">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>Targets Missed</span>
+
+                    <strong id="targetsMissed">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>Success Rate</span>
+
+                    <strong id="successRate">
+                        0%
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECTS -->
+
+        <div class="card">
+
+            <h2>📖 Subjects Studied</h2>
+
+            <div id="monthlySubjects">
+
+                No study data yet.
+
+            </div>
+
+        </div>
+
+
+        <!-- ACHIEVEMENT -->
+
+        <div class="card achievement-card">
+
+            <div class="achievement-icon">
+                🏆
+            </div>
+
+            <h2 id="monthlyAchievement">
+                Keep Going!
+            </h2>
+
+            <p id="achievementMessage">
+                Your monthly achievement will appear here.
+            </p>
+
+        </div>
+
+
+        <!-- MONTHLY MESSAGE -->
+
+        <div class="card monthly-message-card">
+
+            <h2>💜 A Note to Yourself</h2>
+
+            <p id="monthlyNote">
+                Every study session counts.
+                Keep showing up.
+            </p>
+
+        </div>
+
+
+        <div id="monthlyMessage"></div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
